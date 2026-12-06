@@ -29,7 +29,7 @@ export default function PwaInstall() {
 
     let active = true;
     if (import.meta.env.PROD && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js")
+      navigator.serviceWorker.register("./sw.js")
         .then(async registration => {
           await navigator.serviceWorker.ready;
           if (!active || !registration.active) return;

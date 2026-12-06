@@ -1,11 +1,11 @@
 const CACHE_NAME = "bhakti-studio-shell-v1";
 const APP_SHELL = [
-  "/",
-  "/manifest.webmanifest",
-  "/icons/icon.svg",
-  "/icons/icon-180.png",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png"
+  "./",
+  "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./icons/icon-180.png",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -46,11 +46,11 @@ self.addEventListener("fetch", event => {
       fetch(request)
         .then(async response => {
           if (response.ok) {
-            await caches.open(CACHE_NAME).then(cache => cache.put("/", response.clone()));
+            await caches.open(CACHE_NAME).then(cache => cache.put("./", response.clone()));
           }
           return response;
         })
-        .catch(async () => (await caches.match("/")) || (await caches.match("/index.html")) || Response.error())
+        .catch(async () => (await caches.match("./")) || (await caches.match("./index.html")) || Response.error())
     );
     return;
   }

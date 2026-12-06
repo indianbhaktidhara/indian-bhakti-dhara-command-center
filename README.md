@@ -76,6 +76,9 @@ Implemented:
 The Visual Prompt Studio generates prompts and draft metadata; it does not call external image/video-generation platforms. Chapters and narrative copy are suggestions and should be checked against the finished video before publishing.
 PWA installation and service workers require HTTPS in deployment (localhost is allowed for development). Offline operation is available after the app shell and static assets have been cached during an online visit; YouTube/API actions remain online-only.
 
+## GitHub Pages
+The `main` branch has a GitHub Actions workflow that builds the HTML/PWA client and deploys it to GitHub Pages. It does not require the Express API or Firebase credentials for the Visual Prompt Studio and PNG compositor. Live YouTube features still require the separately hosted API and Firebase configuration.
+
 Requires live project setup and end-to-end validation for YouTube features:
 - Firebase project provisioning and provider enablement.
 - YouTube API enablement and channel/account permissions.
