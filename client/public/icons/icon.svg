@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#111214"/>
+  <circle cx="256" cy="236" r="152" fill="none" stroke="#d4af37" stroke-width="8" opacity=".8"/>
+  <circle cx="256" cy="236" r="128" fill="none" stroke="#ff9933" stroke-width="3" opacity=".55"/>
+  <path d="M256 108v170m-42-126 42-46 42 46m-94 15 52 24 52-24" fill="none" stroke="#d4af37" stroke-linecap="round" stroke-linejoin="round" stroke-width="17"/>
+  <text x="256" y="350" fill="#faf7f0" font-family="serif" font-size="108" font-weight="700" text-anchor="middle">IBD</text>
+  <path d="M122 402h268" stroke="#ff9933" stroke-linecap="round" stroke-width="8"/>
+</svg>
