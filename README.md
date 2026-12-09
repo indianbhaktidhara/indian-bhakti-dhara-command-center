@@ -56,7 +56,8 @@ Enable as needed:
 Implemented:
 - Installable PWA metadata, browser install control, branded app icon, and offline app-shell caching for same-origin static assets. API responses and authenticated data are excluded from the service-worker cache.
 - Existing `client/index.html` is the web entry point; the production client build emits a deployable static HTML app plus bundled assets, manifest, icon, and service worker.
-- Seven-tab responsive creator workspace; the Visual Prompt Studio works without sign-in or API credentials.
+- Eight-tab responsive creator workspace; the Visual Prompt Studio and Ultra-Pro Visual & Motion Prompt Director work without sign-in or API credentials.
+- Ultra-Pro Prompt Director: choose one of five channel brands, enter a topic, and generate exactly three image, four video, and three five-slide carousel prompts. Each has a dedicated copy action; combined export contains exactly ten fenced text blocks.
 - Prompt and metadata pack builder based on the IBD Sovereign Edition brief: 41 deity/shrine profiles, five visual-engine profiles, four formats and ratios, ten playlists, 19 locked cover titles, sequence frame plans, and platform-specific prompt headers.
 - AI-rendered-text and clean-cover prompt modes, plus exportable YouTube titles, descriptions, suggested chapters, hashtags and asset paths.
 - Browser-local PNG cover compositor with 16:9, 9:16, 4:5 and 2.39:1 export canvases. Images stay in the browser; it stamps text/branding but does not generate artwork or verify iconography.
