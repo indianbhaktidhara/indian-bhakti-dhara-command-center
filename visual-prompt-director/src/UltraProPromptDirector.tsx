@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Check, Copy, Download, Film, Image, Layers3, Sparkles } from "lucide-react";
-import { generateUltraProPrompts, renderPromptBlocks, type DirectorChannel, type DirectorPrompt } from "./promptDirector";
+import { defaultDirectorOptions, generateUltraProPrompts, renderPromptBlocks, type DirectorChannel, type DirectorOptions, type DirectorPrompt } from "./promptDirector";
 
 const channels: { id: DirectorChannel; title: string; short: string; accent: string }[] = [
   { id: "IBD", title: "Indian Bhakti Dhara", short: "IBD", accent: "Saffron · Gold" },
@@ -17,13 +17,14 @@ export default function UltraProPromptDirector() {
   const [error, setError] = useState("");
   const [copyState, setCopyState] = useState<"idle" | "all" | number>("idle");
   const [filter, setFilter] = useState<"All" | DirectorPrompt["category"]>("All");
+  const [options, setOptions] = useState<DirectorOptions>(defaultDirectorOptions);
   const selectedChannel = channels.find(item => item.id === channel)!;
   const rendered = useMemo(() => renderPromptBlocks(prompts), [prompts]);
   const visiblePrompts = prompts.filter(item => filter === "All" || item.category === filter);
 
   function generate() {
     try {
-      setPrompts(generateUltraProPrompts(channel, topic));
+      setPrompts(generateUltraProPrompts(channel, topic, options));
       setError("");
       setFilter("All");
     } catch (reason) {
@@ -55,7 +56,7 @@ export default function UltraProPromptDirector() {
   return <section className="ultra-director">
     <div className="ultra-hero">
       <div className="ultra-hero-content">
-        <div className="ultra-kicker"><span/> ULTRA-PRO VISUAL & MOTION PROMPT DIRECTOR <b>V4</b></div>
+        <div className="ultra-kicker"><span/> ULTRA-PRO VISUAL & MOTION PROMPT DIRECTOR <b>V1–V5</b></div>
         <h2>One topic.<br/><em>Ten cinematic directions.</em></h2>
         <p>Build a coordinated set of image, motion and carousel prompts tuned to your channel identity.</p>
         <div className="ultra-hero-stats"><span><Image size={13}/> 3 IMAGES</span><span><Film size={13}/> 4 VIDEOS</span><span><Layers3 size={13}/> 3 CAROUSELS</span></div>
@@ -67,8 +68,18 @@ export default function UltraProPromptDirector() {
       <div className="ultra-control-heading"><div><small>01 / CREATIVE INPUT</small><h3>Choose your channel & topic</h3></div><span className="ultra-ready"><i/> PROMPT ENGINE READY</span></div>
       <div className="ultra-channel-grid">{channels.map(item=><button key={item.id} className={`ultra-channel-card ${channel === item.id ? "selected" : ""} ultra-card-${item.id.toLowerCase()}`} onClick={()=>setChannel(item.id)} aria-pressed={channel === item.id}><span className="ultra-channel-monogram">{item.short}</span><span className="ultra-channel-copy"><b>{item.title}</b><small>{item.accent}</small></span>{channel === item.id && <Check size={15}/>}</button>)}</div>
       <label className="ultra-topic-label">TOPIC, STORY OR CAMPAIGN<input value={topic} onChange={event=>setTopic(event.target.value)} onKeyDown={event=>{if(event.key==="Enter")generate();}} placeholder={channel === "IBD" || channel === "ASP" || channel === "RKM" ? "e.g. Mahadev at Kailash, Hanuman’s devotion, Ganga aarti" : "e.g. a story of missed connections, strategic leadership"}/></label>
+      <div className="omega-controls">
+        <div className="omega-heading"><div><small>V5 / OMEGA PREMIUM</small><b>Display, syntax & artifact control</b></div><span>ALL SETTINGS APPLY TO EVERY PROMPT</span></div>
+        <div className="omega-options">
+          <label><input type="checkbox" checked={options.syntaxWeighting} onChange={event=>setOptions(current=>({...current,syntaxWeighting:event.target.checked}))}/><span><b>Syntax weighting</b><small>Weighted optics & render priorities</small></span></label>
+          <label><input type="checkbox" checked={options.mobileOled} onChange={event=>setOptions(current=>({...current,mobileOled:event.target.checked}))}/><span><b>Mobile OLED</b><small>Center focus, high micro-contrast</small></span></label>
+          <label><input type="checkbox" checked={options.artifactElimination} onChange={event=>setOptions(current=>({...current,artifactElimination:event.target.checked}))}/><span><b>Artifact elimination</b><small>Append explicit --no constraints</small></span></label>
+          <label><input type="checkbox" checked={options.rhythmPacing} onChange={event=>setOptions(current=>({...current,rhythmPacing:event.target.checked}))}/><span><b>Rhythmic pacing</b><small>Implied bass-drop / fluid momentum</small></span></label>
+          <label className="omega-grade">Color grade<select value={options.colorGrade} onChange={event=>setOptions(current=>({...current,colorGrade:event.target.value as DirectorOptions["colorGrade"]}))}><option value="auto">Channel adaptive</option><option value="teal-amber">Teal / amber</option><option value="monochrome-accent">Monochrome + channel accent</option></select></label>
+        </div>
+      </div>
       {error && <p className="ultra-error" role="alert">{error}</p>}
-      <div className="ultra-generate-row"><p>10 separate prompts · channel-specific branding · no sign-in or AI API required</p><button className="ultra-generate-button" onClick={generate} disabled={!topic.trim()}><Sparkles size={16}/> Generate 10 prompts</button></div>
+      <div className="ultra-generate-row"><p>Standalone visual app · exactly 10 prompts · no YouTube Studio connection or AI API required</p><button className="ultra-generate-button" onClick={generate} disabled={!topic.trim()}><Sparkles size={16}/> Generate 10 prompts</button></div>
     </div>
 
     {prompts.length > 0 ? <div className="ultra-results">

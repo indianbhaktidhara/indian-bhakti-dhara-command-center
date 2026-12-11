@@ -1,4 +1,4 @@
-# Indian Bhakti Dhara — Creator Command Center & Visual Prompt Studio
+# Indian Bhakti Dhara — Creator Command Center
 
 A real full-stack starter implementation for the channel `UCzzSIieprFvZI8Tt2_1joQQ`.
 
@@ -29,6 +29,7 @@ npm run dev
 ```
 
 Open the Vite URL shown in the terminal. Configure Firebase client values in `client/.env.local`, and configure `GEMINI_API_KEY` plus Firebase Admin credentials for the backend in `server/.env`.
+Run the standalone Visual & Motion Prompt Director separately with `npm run dev:director` (Vite port 5174).
 
 ## Firebase
 - Enable Google provider in Firebase Authentication.
@@ -54,13 +55,10 @@ Enable as needed:
 
 ## Current implementation boundaries
 Implemented:
-- Installable PWA metadata, browser install control, branded app icon, and offline app-shell caching for same-origin static assets. API responses and authenticated data are excluded from the service-worker cache.
-- Existing `client/index.html` is the web entry point; the production client build emits a deployable static HTML app plus bundled assets, manifest, icon, and service worker.
-- Eight-tab responsive creator workspace; the Visual Prompt Studio and Ultra-Pro Visual & Motion Prompt Director work without sign-in or API credentials.
-- Ultra-Pro Prompt Director: choose one of five channel brands, enter a topic, and generate exactly three image, four video, and three five-slide carousel prompts. Each has a dedicated copy action; combined export contains exactly ten fenced text blocks.
-- Prompt and metadata pack builder based on the IBD Sovereign Edition brief: 41 deity/shrine profiles, five visual-engine profiles, four formats and ratios, ten playlists, 19 locked cover titles, sequence frame plans, and platform-specific prompt headers.
-- AI-rendered-text and clean-cover prompt modes, plus exportable YouTube titles, descriptions, suggested chapters, hashtags and asset paths.
-- Browser-local PNG cover compositor with 16:9, 9:16, 4:5 and 2.39:1 export canvases. Images stay in the browser; it stamps text/branding but does not generate artwork or verify iconography.
+- Separate installable PWAs: the YouTube Studio-style creator workspace is served at the Pages root; the independent Visual & Motion Prompt Director is served at `/visual-prompt-director/`. Each has its own app shell, manifest and service worker.
+- The creator workspace provides Channel Pulse, Content Library, SEO Refresh Studio, Bhakti Growth Radar, AI Thumbnail Lab, and Direct Comment Studio.
+- The standalone Ultra-Pro Prompt Director works without sign-in or API credentials. Choose one of five channel brands, enter a topic, and generate exactly three image, four video, and three five-slide carousel prompts. Each has a dedicated copy action; combined export contains exactly ten fenced text blocks.
+- V1–V4 visual direction plus configurable V5 Omega syntax weighting, mobile OLED focal optimization, explicit artifact-elimination constraints, video rhythm pacing, and cinematic color grade.
 - Searchable content library.
 - 7/28/90-day analytics trends, selectable metrics, daily performance table, and CSV export using returned YouTube Analytics data.
 - Firebase Google popup sign-in with YouTube scopes.
@@ -74,11 +72,15 @@ Implemented:
 - Thumbnail upload endpoint.
 - Firestore security rules.
 
-The Visual Prompt Studio generates prompts and draft metadata; it does not call external image/video-generation platforms. Chapters and narrative copy are suggestions and should be checked against the finished video before publishing.
+The standalone Visual & Motion Prompt Director generates prompts; it does not call external image/video-generation platforms. Chapters and narrative copy in the Creator Command Center are suggestions and should be checked against the finished video before publishing.
 PWA installation and service workers require HTTPS in deployment (localhost is allowed for development). Offline operation is available after the app shell and static assets have been cached during an online visit; YouTube/API actions remain online-only.
 
 ## GitHub Pages
-The `main` branch has a GitHub Actions workflow that builds the HTML/PWA client and deploys it to GitHub Pages. It does not require the Express API or Firebase credentials for the Visual Prompt Studio and PNG compositor. Live YouTube features still require the separately hosted API and Firebase configuration.
+The `main` branch has a GitHub Actions workflow that builds and deploys both PWAs to GitHub Pages:
+- Creator Command Center / YouTube Studio clone: `https://indianbhaktidhara.github.io/indian-bhakti-dhara-command-center/`
+- Independent Visual & Motion Prompt Director: `https://indianbhaktidhara.github.io/indian-bhakti-dhara-command-center/visual-prompt-director/`
+
+The static PWAs do not require the Express API or Firebase credentials to launch. Live YouTube features still require the separately hosted API and Firebase configuration.
 
 Requires live project setup and end-to-end validation for YouTube features:
 - Firebase project provisioning and provider enablement.

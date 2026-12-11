@@ -2,12 +2,13 @@
   "name": "indian-bhakti-dhara-command-center",
   "private": true,
   "version": "1.0.0",
-  "workspaces": ["client", "server"],
+  "workspaces": ["client", "server", "visual-prompt-director"],
   "scripts": {
     "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client && npm run build -w server",
-    "typecheck": "npm run typecheck -w client && npm run typecheck -w server",
-    "test": "npm run test -w server && npm run test -w client"
+    "dev:director": "npm run dev -w visual-prompt-director",
+    "build": "npm run build -w client && npm run build -w visual-prompt-director && npm run build -w server",
+    "typecheck": "npm run typecheck -w client && npm run typecheck -w server && npm run typecheck -w visual-prompt-director",
+    "test": "npm run test -w server && npm run test -w client && npm run test -w visual-prompt-director"
   },
   "devDependencies": { "concurrently": "^9.1.2", "typescript": "^5.7.3" }
 }

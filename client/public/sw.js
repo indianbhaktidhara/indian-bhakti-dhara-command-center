@@ -1,11 +1,14 @@
-const CACHE_NAME = "bhakti-studio-shell-v1";
+const CACHE_PREFIX = "bhakti-studio-shell-";
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const BASE_URL = self.registration.scope;
+const APP_URL = new URL("./", BASE_URL).href;
 const APP_SHELL = [
-  "./",
-  "./manifest.webmanifest",
-  "./icons/icon.svg",
-  "./icons/icon-180.png",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  APP_URL,
+  new URL("manifest.webmanifest", BASE_URL).href,
+  new URL("icons/icon.svg", BASE_URL).href,
+  new URL("icons/icon-180.png", BASE_URL).href,
+  new URL("icons/icon-192.png", BASE_URL).href,
+  new URL("icons/icon-512.png", BASE_URL).href
 ];
 
 self.addEventListener("install", event => {
@@ -20,7 +23,7 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys
-        .filter(key => key.startsWith("bhakti-studio-shell-") && key !== CACHE_NAME)
+        .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
         .map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
@@ -46,23 +49,21 @@ self.addEventListener("fetch", event => {
       fetch(request)
         .then(async response => {
           if (response.ok) {
-            await caches.open(CACHE_NAME).then(cache => cache.put("./", response.clone()));
+            await caches.open(CACHE_NAME).then(cache => cache.put(APP_URL, response.clone()));
           }
           return response;
         })
-        .catch(async () => (await caches.match("./")) || (await caches.match("./index.html")) || Response.error())
+        .catch(async () => (await caches.match(APP_URL)) || (await caches.match(new URL("index.html", BASE_URL).href)) || Response.error())
     );
     return;
   }
 
   if (["script", "style", "image", "font"].includes(request.destination)) {
     event.respondWith(
-      caches.match(request).then(cached => cached || fetch(request).then(async response => {
-        if (response.ok) {
-          await caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
-        }
+      fetch(request).then(async response => {
+        if (response.ok) await caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
         return response;
-      }))
+      }).catch(async () => (await caches.match(request)) || Response.error())
     );
   }
 });

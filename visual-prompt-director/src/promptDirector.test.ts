@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { generateUltraProPrompts, renderPromptBlocks, type DirectorChannel } from "./promptDirector";
+import { defaultDirectorOptions, generateUltraProPrompts, renderPromptBlocks, type DirectorChannel } from "./promptDirector";
 
 test("generates exactly ten branded prompts in the requested category order", () => {
   const prompts = generateUltraProPrompts("IBD", "Kedarnath dawn darshan");
@@ -47,4 +47,35 @@ test("uses channel-specific exact branding and rejects empty topics", () => {
     for (const prompt of prompts) assert.ok(prompt.prompt.includes(`reading exactly: '${brand}'`));
   }
   assert.throws(() => generateUltraProPrompts("IBD", "   "), /Enter a channel topic/);
+});
+
+test("adds Omega weighting, OLED, artifact and video rhythm controls by default", () => {
+  const prompts = generateUltraProPrompts("CI", "a quiet boardroom");
+  for (const prompt of prompts) {
+    assert.match(prompt.prompt, /\(path-traced rendering:1\.3\), \(horizontal anamorphic lens flares:1\.2\)/);
+    assert.match(prompt.prompt, /center-weighted focal anchor, high micro-contrast tuned for mobile OLED screens/);
+    assert.match(prompt.prompt, /--no plastic, glossy, artificial, oversaturated, generic glow, flat lighting, cartoon, smooth, watermark, text clutter, deformed, low resolution/);
+  }
+  for (const prompt of prompts.filter(item => item.category === "Video")) {
+    assert.match(prompt.prompt, /viscous fluid dynamics sync to an implied bass-drop rhythm/);
+  }
+  assert.ok(prompts.filter(item => item.category !== "Video").every(prompt => !prompt.prompt.includes("bass-drop rhythm")));
+});
+
+test("Omega settings can be disabled or customize the cinematic grade", () => {
+  const prompts = generateUltraProPrompts("IBD", "temple bells", {
+    ...defaultDirectorOptions,
+    syntaxWeighting: false,
+    mobileOled: false,
+    artifactElimination: false,
+    rhythmPacing: false,
+    colorGrade: "monochrome-accent",
+  });
+  for (const prompt of prompts) {
+    assert.doesNotMatch(prompt.prompt, /\(path-traced rendering:1\.3\)/);
+    assert.doesNotMatch(prompt.prompt, /mobile OLED screens/);
+    assert.doesNotMatch(prompt.prompt, /--no plastic/);
+    assert.match(prompt.prompt, /monochromatic contrast with a single saffron-gold chromatic accent/);
+  }
+  assert.ok(prompts.every(prompt => !prompt.prompt.includes("bass-drop rhythm")));
 });

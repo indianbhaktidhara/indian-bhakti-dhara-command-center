@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "IBD Ultra-Pro Visual & Motion Prompt Director",
+  "short_name": "IBD Visual Director",
+  "description": "A standalone visual prompt app for image, video and carousel creative direction.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "categories": ["productivity", "utilities", "graphics"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

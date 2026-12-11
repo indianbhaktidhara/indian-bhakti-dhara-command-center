@@ -1,19 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged, signInWithPopup, signOut, type User, GoogleAuthProvider } from "firebase/auth";
-import { Activity, Aperture, BarChart3, CalendarDays, Image as ImageIcon, MessageCircle, Search, RefreshCw, LogOut, Sparkles, ShieldCheck, Youtube, ArrowUpRight, Clock3, Eye, Users, PlayCircle, UploadCloud, WandSparkles, ChevronRight, Video as VideoIcon } from "lucide-react";
+import { Activity, BarChart3, CalendarDays, Image as ImageIcon, MessageCircle, Search, RefreshCw, LogOut, Sparkles, ShieldCheck, Youtube, ArrowUpRight, Clock3, Eye, Users, PlayCircle, UploadCloud, WandSparkles, ChevronRight, Video as VideoIcon } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { auth, firebaseConfigured, googleProvider } from "./firebase";
 import { api } from "./api";
-import PromptStudio from "./PromptStudio";
 import PwaInstall from "./PwaInstall";
-import UltraProPromptDirector from "./UltraProPromptDirector";
 
-type Tab = "director" | "studio" | "pulse" | "content" | "seo" | "radar" | "thumbnails" | "comments";
+type Tab = "pulse" | "content" | "seo" | "radar" | "thumbnails" | "comments";
 type ReportMetric = "views" | "watchHours" | "avgDuration" | "subscribers";
 type Video = { id: string; title: string; description?: string; publishedAt?: string; duration?: string; thumbnail?: string; views?: string; categoryId?: string };
 const nav: { id: Tab; label: string; icon: typeof Activity; sub: string }[] = [
-  { id: "director", label: "Ultra-Pro Prompt Director", icon: Aperture, sub: "10 images, videos & carousels" },
-  { id: "studio", label: "Visual Prompt Studio", icon: WandSparkles, sub: "Prompts & PNG compositor" },
   { id: "pulse", label: "Channel Pulse", icon: Activity, sub: "Performance & intelligence" },
   { id: "content", label: "Content Library", icon: VideoIcon, sub: "Search and manage uploads" },
   { id: "seo", label: "SEO Refresh Studio", icon: Search, sub: "Titles, descriptions & tags" },
@@ -27,7 +23,7 @@ const reportMetricLabels: Record<ReportMetric, string> = { views: "Views", watch
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [accessToken, setAccessToken] = useState("");
-  const [tab, setTab] = useState<Tab>("director");
+  const [tab, setTab] = useState<Tab>("pulse");
   const [videos, setVideos] = useState<Video[]>([]);
   const [videoQuery, setVideoQuery] = useState("");
   const [reportMetric, setReportMetric] = useState<ReportMetric>("views");
@@ -178,10 +174,8 @@ export default function App() {
     <main className="main-area">
       <header className="topbar"><div><div className="eyebrow">INDIAN BHAKTI DHARA <span>/</span> CREATOR STUDIO</div><h1>{nav.find(n => n.id === tab)?.label}</h1></div><div className="top-actions"><div className="ist-clock"><span className="live-dot"/> IST · {new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}).format(new Date())}</div><PwaInstall />{user ? <><button className="icon-btn" title="Refresh YouTube session" onClick={refreshSession}><RefreshCw size={16}/></button><div className="user-pill"><img src={user.photoURL || ""} onError={e => (e.currentTarget.style.display="none")} /><span>{user.displayName || user.email}</span></div><button className="icon-btn" title="Sign out" onClick={() => auth && signOut(auth)}><LogOut size={16}/></button></> : <button className="btn-primary" onClick={login} disabled={busy}><Youtube size={16}/> Connect YouTube</button>}</div></header>
       {error && <div className="alert"><div><b>Connection / API notice</b><p>{error}</p>{activationUrl && <a href={activationUrl} target="_blank" rel="noreferrer">Enable required Google API <ArrowUpRight size={13}/></a>}{user && !accessToken && <button className="text-action" onClick={refreshSession}>Refresh YouTube Session</button>}</div><button onClick={() => setError("")}>×</button></div>}
-      {!firebaseConfigured && tab !== "studio" && tab !== "director" && <div className="setup-banner"><ShieldCheck size={18}/><div><b>Firebase setup required</b><span>Enable AI Studio's Firebase integration or populate the generated Firebase client configuration. No channel data is simulated.</span></div></div>}
-      {!hasConnection && tab !== "studio" && tab !== "director" && <div className="welcome-panel"><div className="welcome-art"><div className="sun-disc"/><div className="temple-line">ॐ</div></div><div className="welcome-copy"><div className="eyebrow gold">YOUR CHANNEL. YOUR COMMAND CENTER.</div><h2>Devotion deserves<br/><em>intelligent growth.</em></h2><p>Connect the Google account that manages IndianBhakti Dhara. The dashboard will load real channel data after permissions are verified.</p><button className="btn-primary" onClick={login} disabled={busy}><Youtube size={17}/> {busy ? "Connecting…" : "Connect IndianBhakti Dhara"} <ArrowUpRight size={15}/></button><div className="secure-note"><ShieldCheck size={14}/> Google sign-in · YouTube scopes · Token held in memory</div></div></div>}
-      {tab === "director" && <UltraProPromptDirector />}
-      {tab === "studio" && <PromptStudio />}
+      {!firebaseConfigured && <div className="setup-banner"><ShieldCheck size={18}/><div><b>Firebase setup required</b><span>Enable AI Studio's Firebase integration or populate the generated Firebase client configuration. No channel data is simulated.</span></div></div>}
+      {!hasConnection && <div className="welcome-panel"><div className="welcome-art"><div className="sun-disc"/><div className="temple-line">ॐ</div></div><div className="welcome-copy"><div className="eyebrow gold">YOUR CHANNEL. YOUR COMMAND CENTER.</div><h2>Devotion deserves<br/><em>intelligent growth.</em></h2><p>Connect the Google account that manages IndianBhakti Dhara. The dashboard will load real channel data after permissions are verified.</p><button className="btn-primary" onClick={login} disabled={busy}><Youtube size={17}/> {busy ? "Connecting…" : "Connect IndianBhakti Dhara"} <ArrowUpRight size={15}/></button><div className="secure-note"><ShieldCheck size={14}/> Google sign-in · YouTube scopes · Token held in memory</div></div></div>}
       {hasConnection && <>
         {tab === "content" && <section className="content-grid">
           <div className="section-head"><div><div className="eyebrow">YOUR CHANNEL</div><h2>Content library</h2><p>Search your uploads and jump straight into an SEO refresh.</p></div><span className="count-pill">{videos.length} uploads</span></div>

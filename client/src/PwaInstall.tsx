@@ -29,8 +29,9 @@ export default function PwaInstall() {
 
     let active = true;
     if (import.meta.env.PROD && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js")
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
         .then(async registration => {
+          registration.update().catch(error => console.error("Could not check for a Creator Studio PWA update:", error));
           await navigator.serviceWorker.ready;
           if (!active || !registration.active) return;
           const assetUrls = performance.getEntriesByType("resource")
